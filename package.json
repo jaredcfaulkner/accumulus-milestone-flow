@@ -1,0 +1,25 @@
+{
+  "name": "accumulus-milestone-flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Accumulus Synergy project workflow (create project, import document, create milestone, view invitation) built from the Accumulus Component Library modals in Figma.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/features/workspace/model.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

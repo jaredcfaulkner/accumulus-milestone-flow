@@ -1,0 +1,54 @@
+/*
+ * Design tokens from the Accumulus Component Library (Figma).
+ * The library is built on Material UI, so tokens keep MUI's palette names
+ * (primary, info, text.secondary, action.disabled …). The Figma style name
+ * is noted beside each one.
+ */
+:root {
+  /* Palette */
+  --ac-primary: #007b99;                       /* Light/Primary/Main */
+  --ac-primary-hover: #006580;
+  --ac-info-main: #0288d1;                     /* Light/Info/Main */
+  --ac-info-dark: #01579b;                     /* Light/Info/Dark */
+  --ac-info-30: rgba(2, 136, 209, 0.3);        /* Dark/Info/Shades/30p */
+  --ac-light-blue-50: #e1f5fe;                 /* Light Blue/50 */
+  --ac-blue-gray-50: #eceff1;                  /* Blue Gray/50 */
+  --ac-blue-gray-600: #546e7a;                 /* Blue Gray/600 */
+  --ac-error: #d32f2f;
+  --ac-success: #2e7d32;
+  --ac-warning: #ed6c02;
+  --ac-grey-50: #fafafa;                       /* Grey/50 */
+  --ac-paper: #ffffff;                         /* Light/Background/Paper */
+  --ac-backdrop: rgba(18, 41, 70, 0.5);        /* Modal Bg #122946 at 50% */
+  --ac-page: #f4f6f8;
+
+  /* Text and action (black at MUI opacities) */
+  --ac-text-primary: rgba(0, 0, 0, 0.87);      /* Light/Text/Primary */
+  --ac-text-secondary: rgba(0, 0, 0, 0.6);     /* Light/Text/Secondary */
+  --ac-action-active: rgba(0, 0, 0, 0.54);     /* Light/Action/Active (54p) */
+  --ac-border: rgba(0, 0, 0, 0.23);            /* Light/Other/Outlined Border (23p) */
+  --ac-divider: rgba(0, 0, 0, 0.12);
+  --ac-disabled: rgba(0, 0, 0, 0.26);          /* Light/Action/Disabled (26p) */
+  --ac-disabled-bg: rgba(0, 0, 0, 0.12);       /* Light/Action/Disabled Background (12p) */
+
+  /* Type */
+  --ac-font-display: "Readex Pro", "Inter", system-ui, sans-serif;
+  --ac-font-body: "Inter", system-ui, sans-serif;
+  --ac-h6: 500 20px/1.6 var(--ac-font-display);          /* Typography/H6, tracking 0.15px */
+  --ac-body1: 400 16px/1.5 var(--ac-font-body);          /* Typography/Body 1, tracking 0.15px */
+  --ac-body2: 400 14px/1.43 var(--ac-font-body);         /* Typography/Body 2, tracking 0.17px */
+  --ac-input: 400 16px/24px var(--ac-font-body);         /* Components/Input Text */
+  --ac-input-label: 400 12px/12px var(--ac-font-body);   /* Components/Input Label */
+  --ac-button: 500 14px/24px var(--ac-font-display);     /* Components/Button Medium, tracking 0.4px */
+  --ac-caption: 400 12px/1.66 var(--ac-font-body);
+
+  /* Shape and elevation */
+  --ac-radius: 4px;
+  --ac-radius-lg: 8px;
+  --ac-elevation-1: 0 1px 3px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.14), 0 2px 1px -1px rgba(0,0,0,.2);   /* Elevation/1 */
+  --ac-elevation-24: 0 9px 46px 8px rgba(0,0,0,.12), 0 24px 38px 3px rgba(0,0,0,.14), 0 11px 15px -7px rgba(0,0,0,.2); /* Elevation/24 */
+
+  /* Dialog widths from the library's Modal Styles */
+  --ac-dialog-md: 600px;   /* Medium Modal (600px) */
+  --ac-dialog-lg: 750px;   /* Large Modal (750px) */
+}
