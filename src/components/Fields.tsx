@@ -135,7 +135,7 @@ export function Checkbox({ label, checked, onChange, detail }: { label: string; 
 }
 
 /** "Slot 01" of the Import Document modal: a dashed drop zone that also opens the file picker. */
-export function FileDropzone({ file, onFile }: { file: File | null; onFile: (file: File | null) => void }) {
+export function FileDropzone({ file, onFile }: { file: { name: string } | null; onFile: (file: File | null) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const onDrop = (e: DragEvent) => {
