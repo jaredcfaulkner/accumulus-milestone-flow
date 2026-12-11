@@ -1,0 +1,85 @@
+/* ---------- Button (MUI Button, medium) ---------- */
+.ac-btn {
+  font: var(--ac-button); letter-spacing: .4px; text-transform: capitalize;
+  border-radius: var(--ac-radius); border: 1px solid transparent; cursor: pointer;
+  padding: 6px 8px; background: none; color: var(--ac-primary);
+  transition: background-color .15s, box-shadow .15s;
+}
+.ac-btn--contained { padding: 6px 16px; background: var(--ac-primary); color: #fff; box-shadow: var(--ac-elevation-1); }
+.ac-btn--contained:hover:not(:disabled) { background: var(--ac-primary-hover); }
+.ac-btn--outlined { padding: 5px 15px; border-color: rgba(0,123,153,.5); }
+.ac-btn--text:hover:not(:disabled), .ac-btn--outlined:hover:not(:disabled) { background: rgba(0,123,153,.06); }
+.ac-btn:disabled { cursor: default; color: var(--ac-disabled); box-shadow: none; }
+.ac-btn--contained:disabled { background: var(--ac-disabled-bg); }
+.ac-btn:focus-visible { outline: 2px solid var(--ac-primary); outline-offset: 2px; }
+.ac-link { border: 0; background: none; padding: 0; font: var(--ac-body2); color: var(--ac-primary); cursor: pointer; }
+.ac-link:hover { text-decoration: underline; }
+
+/* ---------- Dialog (Modal/Modal + DialogTitle / DialogContent / DialogActions) ---------- */
+.ac-backdrop { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--ac-backdrop); animation: ac-fade .15s ease-out; }
+.ac-dialog { display: flex; flex-direction: column; max-height: calc(100vh - 48px); width: 100%; background: var(--ac-paper); border-radius: var(--ac-radius); box-shadow: var(--ac-elevation-24); }
+.ac-dialog--md { max-width: var(--ac-dialog-md); }
+.ac-dialog--lg { max-width: var(--ac-dialog-lg); }
+.ac-dialog__title { margin: 0; padding: 24px 32px 16px; font: var(--ac-h6); letter-spacing: .15px; color: var(--ac-text-primary); }
+.ac-dialog__content { padding: 0 32px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.ac-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; padding: 16px; background: var(--ac-blue-gray-50); border-radius: 0 0 var(--ac-radius) var(--ac-radius); }
+@keyframes ac-fade { from { opacity: 0; } }
+
+/* ---------- Outlined field (Text Field/Outlined, Select/Outlined) ---------- */
+.ac-field { display: flex; flex-direction: column; min-width: 0; }
+.ac-field__box { position: relative; }
+.ac-field__input {
+  display: block; width: 100%; border: 0; outline: none; background: transparent;
+  padding: 8px 12px; height: 40px; font: var(--ac-input); letter-spacing: .15px; color: var(--ac-text-primary);
+}
+textarea.ac-field__input { height: auto; min-height: 82px; padding-top: 12px; resize: vertical; }
+.ac-field--select .ac-field__input { appearance: none; padding-right: 40px; cursor: pointer; }
+.ac-field__arrow { position: absolute; right: 8px; top: 8px; color: var(--ac-action-active); pointer-events: none; display: flex; }
+.ac-field__label {
+  position: absolute; left: 12px; top: 8px; max-width: calc(100% - 48px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: var(--ac-input); letter-spacing: .15px; color: var(--ac-text-secondary); pointer-events: none;
+  transform-origin: left top; transition: transform .15s, color .15s;
+}
+.ac-field__outline { position: absolute; inset: -5px 0 0; margin: 0; padding: 0 8px; border: 1px solid var(--ac-border); border-radius: var(--ac-radius); pointer-events: none; }
+.ac-field__outline legend { visibility: hidden; max-width: 0.01px; height: 11px; padding: 0; font: var(--ac-input-label); white-space: nowrap; transition: max-width .05s; }
+.ac-field__outline legend span { padding: 0 4px; }
+.ac-field__box:hover .ac-field__outline { border-color: var(--ac-text-primary); }
+.ac-field.is-filled .ac-field__label, .ac-field__box:focus-within .ac-field__label { transform: translate(2px, -16px) scale(.75); }
+.ac-field.is-filled .ac-field__outline legend, .ac-field__box:focus-within .ac-field__outline legend { max-width: 100%; }
+.ac-field__box:focus-within .ac-field__outline { border: 2px solid var(--ac-primary); }
+.ac-field__box:focus-within .ac-field__label { color: var(--ac-primary); }
+.ac-field.is-error .ac-field__outline { border-color: var(--ac-error); }
+.ac-field.is-error .ac-field__label, .ac-field.is-error .ac-field__helper { color: var(--ac-error); }
+.ac-field__helper { display: flex; justify-content: space-between; gap: 16px; margin-top: 3px; font: var(--ac-caption); color: var(--ac-text-secondary); }
+.ac-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ---------- Switch ---------- */
+.ac-switch { display: inline-flex; align-items: center; gap: 4px; font: var(--ac-body1); letter-spacing: .15px; color: var(--ac-text-primary); cursor: pointer; }
+.ac-switch input { position: absolute; opacity: 0; }
+.ac-switch__track { position: relative; width: 58px; height: 38px; flex: none; }
+.ac-switch__track::before { content: ""; position: absolute; left: 12px; top: 12px; width: 34px; height: 14px; border-radius: 10px; background: #000; opacity: .38; transition: background-color .15s, opacity .15s; }
+.ac-switch__knob { position: absolute; left: 9px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: var(--ac-grey-50); box-shadow: var(--ac-elevation-1); transition: transform .15s, background-color .15s; }
+.ac-switch input:checked + .ac-switch__track::before { background: var(--ac-primary); opacity: .5; }
+.ac-switch input:checked + .ac-switch__track .ac-switch__knob { transform: translateX(20px); background: var(--ac-primary); }
+.ac-switch input:focus-visible + .ac-switch__track .ac-switch__knob { outline: 2px solid var(--ac-primary); outline-offset: 2px; }
+
+/* ---------- Checkbox ---------- */
+.ac-checkbox { display: flex; align-items: flex-start; gap: 10px; padding: 8px 4px; font: var(--ac-body1); color: var(--ac-text-primary); cursor: pointer; }
+.ac-checkbox input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--ac-primary); }
+.ac-checkbox small { display: block; font: var(--ac-body2); color: var(--ac-text-secondary); }
+
+/* ---------- File drop zone ---------- */
+.ac-dropzone { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 45px; min-height: 48px; border: 2px dashed var(--ac-info-30); border-radius: var(--ac-radius-lg); background: var(--ac-light-blue-50); }
+.ac-dropzone.is-dragging { border-color: var(--ac-info-main); background: #d4effd; }
+.ac-dropzone__select { border: 0; background: none; padding: 0; font: var(--ac-body1); letter-spacing: .15px; color: var(--ac-info-dark); cursor: pointer; }
+.ac-dropzone__select:hover { text-decoration: underline; }
+.ac-dropzone__hint { font: var(--ac-body2); letter-spacing: .17px; color: var(--ac-blue-gray-600); }
+.ac-dropzone__name { font: var(--ac-body1); color: var(--ac-info-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Chip and avatar ---------- */
+.ac-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border: 1px solid var(--ac-border); border-radius: 16px; font: 400 13px/18px var(--ac-font-body); color: var(--ac-text-primary); white-space: nowrap; }
+.ac-chip--success { border-color: rgba(46,125,50,.6); color: var(--ac-success); }
+.ac-chip--warning { border-color: rgba(237,108,2,.6); color: #c25700; }
+.ac-chip--error { border-color: rgba(211,47,47,.6); color: var(--ac-error); }
+.ac-chip--info { border-color: rgba(2,136,209,.5); color: var(--ac-info-dark); }
+.ac-avatar { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: #bdbdbd; color: #fff; font: 400 11px/1 var(--ac-font-body); }
